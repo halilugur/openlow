@@ -2,86 +2,107 @@
 
 @layer base {
   :root {
-    --bg-base: #09090b;
-    --bg-surface: #121214;
-    --bg-surface-elevated: #1a1a1e;
-    --bg-surface-hover: #222226;
-    --border-color: #26262b;
-    --border-color-light: #323239;
-    
-    --text-primary: #fafafa;
-    --text-secondary: #a1a1aa;
-    --text-muted: #52525b;
-    
-    --accent: #10b981;
-    --accent-hover: #34d399;
-    --accent-bg: rgba(16, 185, 129, 0.05);
-    --accent-border: rgba(16, 185, 129, 0.2);
-    --accent-glow: rgba(16, 185, 129, 0.1);
-    
     --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply transition-colors duration-200;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Light mode (default) */
+  html:not(.dark) {
+    @apply bg-white text-gray-900;
+  }
+
+  /* Dark mode */
+  html.dark {
+    @apply bg-gray-950 text-white;
   }
 }
 
 * {
   box-sizing: border-box;
-  user-select: none;
-}
-
-body {
-  background-color: var(--bg-base);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  height: 100dvh;
-  width: 100vw;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 #root {
-  height: 100%;
-  width: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 /* Custom Scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-base);
+  @apply bg-gray-100 dark:bg-gray-800;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-color);
-  border-radius: 9999px;
+  @apply bg-gray-400 dark:bg-gray-600 rounded-full;
+  transition: background-color 0.2s;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--border-color-light);
+  @apply bg-gray-500 dark:bg-gray-500;
 }
 
-/* Animated flow along connection edges (data moving output -> input) */
-@keyframes edge-flow {
-  to {
-    stroke-dashoffset: -28;
+/* Smooth transitions for theme switching */
+@layer components {
+  .transition-theme {
+    @apply transition-colors duration-200;
   }
 }
 
-.edge-flow {
-  stroke-dasharray: 6 22;
-  animation: edge-flow 0.9s linear infinite;
-}
-
-/* Drag-line marching ants */
-@keyframes dash {
+/* Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
   to {
-    stroke-dashoffset: -16;
+    opacity: 1;
   }
 }
 
+@keyframes slide-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-in-out;
+}
+
+.animate-slide-in-up {
+  animation: slide-in-up 0.4s ease-out;
+}
+
+.animate-fade-in-scale {
+  animation: fade-in-scale 0.3s ease-out;
+}
